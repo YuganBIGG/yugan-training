@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { MUSCLE_MAP, muscleName, muscleShort } from '../data/muscles'
 import type { MuscleId } from '../types'
 
-const W = 760
+const W = 800
 const H = 830
 /** 正面图保留原坐标系（身体中心 x=200），背面图整体平移 360 */
 const BACK_SHIFT = 360
@@ -199,8 +199,13 @@ export function AnatomyMap({ mode = 'pick', selected = null, onSelect, fatigue =
   const renderFigure = (side: 'front' | 'back') => {
     const entries = side === 'front' ? FRONT : BACK
     const shift = side === 'back' ? BACK_SHIFT : 0
-    const labelX = side === 'front' ? 96 : 652
+    // 标签锚点在根坐标系中的位置：正面在左侧留白，背面在右侧留白（文字宽度已预留）
+    const labelXRoot = side === 'front' ? 96 : 692
+    const textXRoot = side === 'front' ? labelXRoot - 7 : labelXRoot + 7
     const textAnchor = side === 'front' ? 'end' : 'start'
+    // 标签组位于 translate(shift) 内部，需换算回局部坐标
+    const labelX = labelXRoot - shift
+    const textX = textXRoot - shift
 
     // 疲劳模式：为当前仍在疲劳的肌肉画引线标签（每侧最多 5 个）
     // 槽位贴着肌肉高度排布，并保证标签之间至少隔开一行，避免压字
@@ -244,13 +249,13 @@ export function AnatomyMap({ mode = 'pick', selected = null, onSelect, fatigue =
             <circle cx={ax} cy={ay} r="4" fill={fatigueColor(value)} stroke="#fffdf8" strokeWidth="1.2" />
             <path d={`M${ax} ${ay} L${labelX} ${y}`} stroke="rgba(22,36,31,0.3)" strokeWidth="1.1" fill="none" />
             <circle cx={labelX} cy={y} r="2" fill="rgba(22,36,31,0.35)" />
-            <text x={side === 'front' ? labelX - 7 : labelX + 7} y={y + 4.5} textAnchor={textAnchor}>{muscleShort(entry.id)} {Math.round(value)}</text>
+            <text x={textX} y={y + 4.5} textAnchor={textAnchor}>{muscleShort(entry.id)} {Math.round(value)}</text>
           </g>
         })}
         {pickLabel && <g className="anatomy-label">
           <circle cx={pickLabel.anchor[0]} cy={pickLabel.anchor[1]} r="4.5" fill="#1a4337" stroke="#fffdf8" strokeWidth="1.2" />
           <path d={`M${pickLabel.anchor[0]} ${pickLabel.anchor[1]} L${labelX} 120`} stroke="rgba(26,67,55,0.45)" strokeWidth="1.2" fill="none" />
-          <text x={side === 'front' ? labelX - 7 : labelX + 7} y={124} textAnchor={textAnchor}>{muscleShort(pickLabel.id)}</text>
+          <text x={textX} y={124} textAnchor={textAnchor}>{muscleShort(pickLabel.id)}</text>
         </g>}
       </g>}
       <text x="200" y="818" textAnchor="middle" className="anatomy-caption">{side === 'front' ? '正面' : '背面'}</text>
