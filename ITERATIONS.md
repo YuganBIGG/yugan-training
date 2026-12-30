@@ -50,3 +50,10 @@ git checkout -b try-from-iter-3 iter-3
 - 疲劳是「可解释的规则模型」：负荷按完成正式组累加、协同肌打折、随时间指数衰减、松解打折，不是医学诊断。
 - 衰减半衰期取参考恢复时长的一半（例如三角肌前束 24h → 半衰期 12h），因此 24h 后约剩 25%，与「一天左右基本恢复」的经验一致；背阔肌 60h（区间 48–72h）同理。
 - 参考恢复时长参考运动生理学中「运动诱发肌肉损伤与力量恢复」的常见结论（如 Damas 等 2016 关于 EIMD 恢复时程的综述等），并在应用内「恢复 → 恢复时长依据」里明确说明。
+
+## 部署记录
+
+- 2026-12-30：通过 GitHub Pages 免费静态托管上线，网址 https://yuganbigg.github.io/yugan-training/
+  - 仓库 https://github.com/YuganBIGG/yugan-training （公开），`main` 存源码，`gh-pages` 存构建产物，Pages 从 `gh-pages` 根目录发布
+  - 本机 `github.com` 网页域名网络不稳定，推送改用 GitHub REST API（Git Data API）完成；凭据保存在本机 Git 凭据管理器
+  - 上线时发现并修复：解剖图背面引线标签越界（viewBox 760 → 800，标签锚点换算为平移后的局部坐标）

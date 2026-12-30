@@ -6,9 +6,7 @@
 
 只需要做一次，以后点主屏幕图标就能用：
 
-1. 把这个项目免费部署到网上（二选一，都免费）：
-   - **GitHub Pages**：把代码上传到 GitHub 仓库 → 仓库 Settings → Pages → 选择分支部署 → 得到一个网址
-   - **Cloudflare Pages**：注册后上传 `dist` 文件夹（运行 `npm run build` 生成）→ 得到一个网址
+1. 打开已经部署好的免费网址：**https://yuganbigg.github.io/yugan-training/**（GitHub Pages 免费静态托管，不用买域名）
 2. 用 iPhone 自带的 **Safari** 打开这个网址（必须用 Safari，微信里打开的浏览器不行）
 3. 点底部中间的**分享按钮**（方框加向上箭头）
 4. 向下滑，点**「添加到主屏幕」**
@@ -51,5 +49,12 @@
 - 构建：`npm install` → `npm run build` → `dist/` 为纯静态产物，可部署到任意免费静态托管
 - 测试：`npm run test`（vitest，23 项）
 - 图标重新生成：`node scripts/generate-icons.mjs`
-- 目录要点：`src/lib/fatigue.ts`（疲劳模型）、`src/data/recovery.ts`（恢复时长参考与松解建议）、`src/data/muscles.ts`（46 块肌肉）、`src/data/exercises.ts`（165 个动作）、`src/components/AnatomyMap.tsx`（全身肌肉 SVG 图）、`src/pages/FatiguePage.tsx`（恢复页）、`src/styles.css`（设计系统 v2）
+- 目录要点：`src/lib/fatigue.ts`（疲劳模型）、`src/data/recovery.ts`（恢复时长参考与松解建议）、`src/data/muscles.ts`（58 块肌肉）、`src/data/exercises.ts`（165 个动作）、`src/components/AnatomyMap.tsx`（全身肌肉 SVG 图）、`src/pages/FatiguePage.tsx`（恢复页）、`src/styles.css`（设计系统 v2）
+
+## 部署与更新（GitHub Pages）
+
+- 线上网址：https://yuganbigg.github.io/yugan-training/
+- 代码仓库：https://github.com/YuganBIGG/yugan-training （公开仓库；训练数据只存在各自手机浏览器里，不在仓库中）
+- 发布方式：`main` 分支保存源码，`gh-pages` 分支保存 `npm run build` 生成的 `dist/` 静态产物，GitHub Pages 直接从 `gh-pages` 分支根目录托管（含 `.nojekyll`）
+- 更新线上内容：改完代码 → `npm run build` → 把 `dist/` 推送到 `gh-pages` 分支即可；本项目里可直接对助手说「改完更新线上」
 - 版本记录与回退：见 `ITERATIONS.md`（Git 标签 `snap-0`、`iter-1` … `iter-9`）
